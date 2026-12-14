@@ -160,6 +160,19 @@ final class Strings {
 	}
 
 	/**
+	 * Stored translation only ('' when there is none).
+	 *
+	 * @param string $name    Name.
+	 * @param string $context Context.
+	 * @param string $lang    Language.
+	 * @return string
+	 */
+	public function get_translation( $name, $context, $lang ) {
+		$values = $this->load( (string) $lang );
+		return isset( $values[ $context ][ $name ] ) ? (string) $values[ $context ][ $name ] : '';
+	}
+
+	/**
 	 * Loads all values of one language (or the sources).
 	 *
 	 * @param string $lang Language or '' for sources.
