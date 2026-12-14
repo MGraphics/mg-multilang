@@ -400,16 +400,38 @@ final class Strings {
 	/**
 	 * Imports translations (from XLIFF or WP-CLI): only scalar values are accepted.
 	 *
-	 * @param array<int, array<string, mixed>> $rows Rows with context, name, lang, value.
+	 * Rows have context, name, lang and value; rows in the shape of all() (context, name,
+	 * translations: lang => value), as "wp mlang strings export" writes them, work too.
+	 * Empty values are skipped, so an import never wipes a translation.
+	 *
+	 * @param array<int, array<string, mixed>> $rows Rows.
 	 * @return int Number of translations saved.
 	 */
 	public function import( array $rows ) {
-		$count = 0;
+		$flat = array();
 		foreach ( $rows as $row ) {
+			if ( is_array( $row ) && isset( $row['context'], $row['name'], $row['translations'] ) && is_array( $row['translations'] ) ) {
+				foreach ( $row['translations'] as $lang => $value ) {
+					$flat[] = array(
+						'context' => $row['context'],
+						'name'    => $row['name'],
+						'lang'    => (string) $lang,
+						'value'   => $value,
+					);
+				}
+				continue;
+			}
+			$flat[] = $row;
+		}
+		$count = 0;
+		foreach ( $flat as $row ) {
 			if ( ! is_array( $row ) || ! isset( $row['context'], $row['name'], $row['lang'], $row['value'] ) ) {
 				continue;
 			}
 			if ( ! is_scalar( $row['context'] ) || ! is_scalar( $row['name'] ) || ! is_string( $row['lang'] ) || ! is_scalar( $row['value'] ) ) {
+				continue;
+			}
+			if ( '' === (string) $row['value'] ) {
 				continue;
 			}
 			if ( true === $this->save_translation( (string) $row['context'], (string) $row['name'], $row['lang'], (string) $row['value'] ) ) {

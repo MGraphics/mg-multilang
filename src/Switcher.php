@@ -170,10 +170,16 @@ final class Switcher {
 		if ( is_post_type_archive() ) {
 			$type = get_query_var( 'post_type' );
 			$type = is_array( $type ) ? reset( $type ) : $type;
-			$link = is_string( $type ) ? get_post_type_archive_link( $type ) : false;
+			// Built in the target language, so the prefix and the translated base both follow it.
+			$link = is_string( $type ) ? $this->plugin->router()->with_language(
+				$lang,
+				static function () use ( $type ) {
+					return get_post_type_archive_link( $type );
+				}
+			) : false;
 			if ( $link ) {
 				return array(
-					'url'        => $this->plugin->slugs()->translate_url( $links->add_language( $link, $lang ), $lang ),
+					'url'        => $links->add_language( $link, $lang ),
 					'translated' => true,
 				);
 			}
