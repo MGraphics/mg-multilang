@@ -20,10 +20,10 @@ defined( 'ABSPATH' ) || exit;
  */
 final class DeepL {
 
-	const CONSTANT     = 'MG_MULTILANG_DEEPL_KEY';
-	const API_FREE     = 'https://api-free.deepl.com/v2/';
-	const API_PRO      = 'https://api.deepl.com/v2/';
-	const MAX_CHARS    = 120000;
+	const CONSTANT      = 'MG_MULTILANG_DEEPL_KEY';
+	const API_FREE      = 'https://api-free.deepl.com/v2/';
+	const API_PRO       = 'https://api.deepl.com/v2/';
+	const MAX_CHARS     = 120000;
 	const BILLED_OPTION = 'mg_multilang_deepl_billed';
 
 	/**
@@ -318,7 +318,7 @@ final class DeepL {
 			},
 			(string) $html
 		);
-		if ( $used !== count( $kept ) ) {
+		if ( count( $kept ) !== $used ) {
 			return new \WP_Error( 'mg_multilang_deepl_markup', __( 'DeepL changed the block markup, so the result was not saved.', 'mg-multilang' ), array( 'status' => 502 ) );
 		}
 		return (string) $out;
@@ -336,9 +336,9 @@ final class DeepL {
 		if ( ! $source ) {
 			return new \WP_Error( 'mg_multilang_not_found', __( 'Post not found.', 'mg-multilang' ), array( 'status' => 404 ) );
 		}
-		$from               = $this->plugin->posts()->get_language( $source );
+		$from                = $this->plugin->posts()->get_language( $source );
 		list( $html, $kept ) = self::protect( $source->post_content );
-		$result             = $this->translate_texts( array( $html, $source->post_excerpt ), $lang, $from, true );
+		$result              = $this->translate_texts( array( $html, $source->post_excerpt ), $lang, $from, true );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
@@ -355,7 +355,7 @@ final class DeepL {
 			'content' => wp_kses_post( $content ),
 			'excerpt' => wp_kses_post( $result['texts'][1] ),
 		);
-		$saved = $this->plugin->xliff()->save_translation( $source, $lang, $fields );
+		$saved  = $this->plugin->xliff()->save_translation( $source, $lang, $fields );
 		if ( is_wp_error( $saved ) ) {
 			return $saved;
 		}

@@ -173,7 +173,7 @@ final class Settings {
 
 		foreach ( array( 'shared_slugs', 'media', 'sitemaps', 'delete_data' ) as $key ) {
 			if ( isset( $data[ $key ] ) ) {
-				$out[ $key ] = (bool) $data[ $key ] && 'false' !== $data[ $key ] && '0' !== $data[ $key ];
+				$out[ $key ] = (bool) $data[ $key ] && 'false' !== $data[ $key ];
 			}
 		}
 
@@ -232,13 +232,13 @@ final class Settings {
 	/**
 	 * Sanitizes a list of keys.
 	 *
-	 * @param array<int|string, mixed> $list  Raw list.
+	 * @param array<int|string, mixed> $items Raw list.
 	 * @param int                      $limit Maximum entries.
 	 * @return string[]
 	 */
-	private static function key_list( array $list, $limit ) {
+	private static function key_list( array $items, $limit ) {
 		$out = array();
-		foreach ( $list as $item ) {
+		foreach ( $items as $item ) {
 			if ( is_string( $item ) ) {
 				$key = sanitize_key( $item );
 				if ( '' !== $key ) {

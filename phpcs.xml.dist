@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<ruleset name="MG Multilang">
+	<description>WordPress coding standards with every security sniff as an error.</description>
+
+	<file>./mg-multilang.php</file>
+	<file>./uninstall.php</file>
+	<file>./src</file>
+	<file>./blocks</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/.test-env/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<arg name="colors"/>
+
+	<config name="minimum_wp_version" value="6.6"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="WordPress-Extra">
+		<!-- PSR-4 style file names (src/Admin/Content.php). -->
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+	<rule ref="WordPress.Security"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="mg-multilang"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="mg_multilang"/>
+				<element value="mlang"/>
+				<element value="MG\Multilang"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

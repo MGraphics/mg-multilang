@@ -628,7 +628,7 @@ final class Rest {
 				'post__not_in'   => array( $post->ID ),
 			)
 		);
-		$out = array();
+		$out   = array();
 		foreach ( $query->posts as $candidate ) {
 			if ( ! current_user_can( 'edit_post', $candidate->ID ) || count( $this->plugin->posts()->get_translations( $candidate ) ) > 1 ) {
 				continue;

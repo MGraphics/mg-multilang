@@ -158,7 +158,7 @@ final class Detect {
 		$this->header( 'Cache-Control: private, no-store, max-age=0' );
 		$this->header( 'Vary: Accept-Language, Cookie' );
 		if ( defined( 'DONOTCACHEPAGE' ) === false ) {
-			define( 'DONOTCACHEPAGE', true ); // Page cache plugins: never cache the root.
+			define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- standard page-cache constant.
 		}
 		if ( $this->is_bot() || $this->has_same_site_referer() ) {
 			return;
@@ -198,7 +198,7 @@ final class Detect {
 			$lang,
 			array(
 				'expires'  => time() + YEAR_IN_SECONDS,
-				'path'     => COOKIEPATH ? COOKIEPATH : '/',
+				'path'     => defined( 'COOKIEPATH' ) && COOKIEPATH ? COOKIEPATH : '/',
 				'secure'   => is_ssl(),
 				'httponly' => false,
 				'samesite' => 'Lax',

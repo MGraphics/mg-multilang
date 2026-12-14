@@ -78,7 +78,7 @@ final class Seo {
 			if ( ! $target['translated'] ) {
 				continue;
 			}
-			$url = Switcher::encode_brackets( $target['url'] );
+			$url                          = Switcher::encode_brackets( $target['url'] );
 			$out[ $language['hreflang'] ] = $url;
 			if ( $code === $default ) {
 				$x = $url;

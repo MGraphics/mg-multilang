@@ -40,12 +40,12 @@ final class Views {
 	 * Opens a form to admin-post.php with action and nonce.
 	 *
 	 * @param string $action  Action (without prefix).
-	 * @param string $class   CSS class.
+	 * @param string $css_class CSS class.
 	 * @param bool   $upload  Whether the form uploads a file.
 	 * @return void
 	 */
-	private function form_open( $action, $class = '', $upload = false ) {
-		printf( '<form method="post" action="%s" class="%s"%s>', esc_url( admin_url( 'admin-post.php' ) ), esc_attr( $class ), $upload ? ' enctype="multipart/form-data"' : '' );
+	private function form_open( $action, $css_class = '', $upload = false ) {
+		printf( '<form method="post" action="%s" class="%s"%s>', esc_url( admin_url( 'admin-post.php' ) ), esc_attr( $css_class ), $upload ? ' enctype="multipart/form-data"' : '' );
 		printf( '<input type="hidden" name="action" value="%s">', esc_attr( 'mg_multilang_' . $action ) );
 		wp_nonce_field( 'mg_multilang_' . $action );
 	}

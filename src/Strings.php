@@ -214,7 +214,15 @@ final class Strings {
 		$table = Install::strings_table();
 		if ( '' === $value && self::SOURCE !== $lang ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$wpdb->delete( $table, array( 'context' => $context, 'name' => $name, 'lang' => $lang ), array( '%s', '%s', '%s' ) );
+			$wpdb->delete(
+				$table,
+				array(
+					'context' => $context,
+					'name'    => $name,
+					'lang'    => $lang,
+				),
+				array( '%s', '%s', '%s' )
+			);
 		} else {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			$exists = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE context = %s AND name = %s AND lang = %s", $context, $name, $lang ) );
@@ -273,7 +281,14 @@ final class Strings {
 	public function delete_string( $context, $name ) {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		$wpdb->delete( Install::strings_table(), array( 'context' => (string) $context, 'name' => (string) $name ), array( '%s', '%s' ) );
+		$wpdb->delete(
+			Install::strings_table(),
+			array(
+				'context' => (string) $context,
+				'name'    => (string) $name,
+			),
+			array( '%s', '%s' )
+		);
 		$this->loaded = array();
 		foreach ( array_merge( array( self::SOURCE ), $this->plugin->languages()->codes( true ) ) as $lang ) {
 			wp_cache_delete( 'lang:' . $lang, self::CACHE_GROUP );

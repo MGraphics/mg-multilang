@@ -103,7 +103,7 @@ final class Cli {
 		$default   = $languages->default_code();
 		switch ( $action ) {
 			case 'list':
-				$rows = array();
+				$rows   = array();
 				$counts = $this->plugin->groups()->count_by_language( 'post' );
 				foreach ( $all as $c => $l ) {
 					$rows[] = array(
@@ -125,8 +125,8 @@ final class Cli {
 				if ( 'update' === $action && ! isset( $all[ $code ] ) ) {
 					$this->fail( sprintf( 'Unknown language %s.', $code ) );
 				}
-				$base = $all[ $code ] ?? array();
-				$data = array(
+				$base  = $all[ $code ] ?? array();
+				$data  = array(
 					'code'     => $code,
 					'locale'   => $assoc_args['locale'] ?? ( $base['locale'] ?? '' ),
 					'name'     => $assoc_args['name'] ?? ( $base['name'] ?? '' ),
@@ -221,7 +221,14 @@ final class Cli {
 		}
 		switch ( $action ) {
 			case 'get':
-				\WP_CLI::line( (string) wp_json_encode( array( 'lang' => $posts->get_language( $id ), 'translations' => $posts->get_translations( $id ) ) ) );
+				\WP_CLI::line(
+					(string) wp_json_encode(
+						array(
+							'lang'         => $posts->get_language( $id ),
+							'translations' => $posts->get_translations( $id ),
+						)
+					)
+				);
 				return;
 			case 'set-lang':
 				$result = $posts->set_language( $id, strtolower( $other ) );

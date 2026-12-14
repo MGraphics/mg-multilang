@@ -56,7 +56,16 @@ final class Switcher {
 		if ( wp_script_is( 'mg-multilang-switcher', 'registered' ) ) {
 			return;
 		}
-		wp_register_script( 'mg-multilang-switcher', plugins_url( 'assets/js/switcher.js', MG_MULTILANG_FILE ), array(), MG_MULTILANG_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_register_script(
+			'mg-multilang-switcher',
+			plugins_url( 'assets/js/switcher.js', MG_MULTILANG_FILE ),
+			array(),
+			MG_MULTILANG_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 		wp_register_style( 'mg-multilang-switcher', plugins_url( 'assets/css/switcher.css', MG_MULTILANG_FILE ), array(), MG_MULTILANG_VERSION );
 	}
 

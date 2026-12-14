@@ -263,10 +263,10 @@ final class Languages {
 	 * Validates and stores the whole registry.
 	 *
 	 * @param array<int|string, array<string, mixed>> $languages Raw languages.
-	 * @param string                                  $default   Default language code.
+	 * @param string                                  $default_code Default language code.
 	 * @return true|\WP_Error
 	 */
-	public function save( array $languages, $default ) {
+	public function save( array $languages, $default_code ) {
 		$clean = array();
 		foreach ( $languages as $raw ) {
 			if ( ! is_array( $raw ) ) {
@@ -284,15 +284,15 @@ final class Languages {
 		if ( count( $clean ) > 50 ) {
 			return new \WP_Error( 'mg_multilang_too_many', __( 'Too many languages.', 'mg-multilang' ) );
 		}
-		$default = is_string( $default ) ? $default : '';
-		if ( ! isset( $clean[ $default ] ) ) {
+		$default_code = is_string( $default_code ) ? $default_code : '';
+		if ( ! isset( $clean[ $default_code ] ) ) {
 			return new \WP_Error( 'mg_multilang_invalid_default', __( 'Choose a default language from the list.', 'mg-multilang' ) );
 		}
-		$clean[ $default ]['active'] = true;
+		$clean[ $default_code ]['active'] = true;
 
 		$json = wp_json_encode(
 			array(
-				'default'   => $default,
+				'default'   => $default_code,
 				'languages' => array_values( $clean ),
 			)
 		);
@@ -366,27 +366,134 @@ final class Languages {
 	 */
 	public static function presets() {
 		return array(
-			array( 'code' => 'pl', 'locale' => 'pl_PL', 'name' => 'Polski', 'flag' => 'pl' ),
-			array( 'code' => 'en', 'locale' => 'en_GB', 'name' => 'English', 'flag' => 'gb' ),
-			array( 'code' => 'en', 'locale' => 'en_US', 'name' => 'English', 'flag' => 'us' ),
-			array( 'code' => 'de', 'locale' => 'de_DE', 'name' => 'Deutsch', 'flag' => 'de' ),
-			array( 'code' => 'fr', 'locale' => 'fr_FR', 'name' => 'Français', 'flag' => 'fr' ),
-			array( 'code' => 'es', 'locale' => 'es_ES', 'name' => 'Español', 'flag' => 'es' ),
-			array( 'code' => 'it', 'locale' => 'it_IT', 'name' => 'Italiano', 'flag' => 'it' ),
-			array( 'code' => 'pt', 'locale' => 'pt_PT', 'name' => 'Português', 'flag' => 'pt' ),
-			array( 'code' => 'nl', 'locale' => 'nl_NL', 'name' => 'Nederlands', 'flag' => 'nl' ),
-			array( 'code' => 'cs', 'locale' => 'cs_CZ', 'name' => 'Čeština', 'flag' => 'cz' ),
-			array( 'code' => 'sk', 'locale' => 'sk_SK', 'name' => 'Slovenčina', 'flag' => 'sk' ),
-			array( 'code' => 'uk', 'locale' => 'uk', 'name' => 'Українська', 'flag' => 'ua' ),
-			array( 'code' => 'lt', 'locale' => 'lt_LT', 'name' => 'Lietuvių', 'flag' => 'lt' ),
-			array( 'code' => 'sv', 'locale' => 'sv_SE', 'name' => 'Svenska', 'flag' => 'se' ),
-			array( 'code' => 'da', 'locale' => 'da_DK', 'name' => 'Dansk', 'flag' => 'dk' ),
-			array( 'code' => 'nb', 'locale' => 'nb_NO', 'name' => 'Norsk bokmål', 'flag' => 'no' ),
-			array( 'code' => 'fi', 'locale' => 'fi', 'name' => 'Suomi', 'flag' => 'fi' ),
-			array( 'code' => 'hu', 'locale' => 'hu_HU', 'name' => 'Magyar', 'flag' => 'hu' ),
-			array( 'code' => 'ro', 'locale' => 'ro_RO', 'name' => 'Română', 'flag' => 'ro' ),
-			array( 'code' => 'ar', 'locale' => 'ar', 'name' => 'العربية', 'flag' => 'sa', 'rtl' => true ),
-			array( 'code' => 'he', 'locale' => 'he_IL', 'name' => 'עברית', 'flag' => 'il', 'rtl' => true ),
+			array(
+				'code'   => 'pl',
+				'locale' => 'pl_PL',
+				'name'   => 'Polski',
+				'flag'   => 'pl',
+			),
+			array(
+				'code'   => 'en',
+				'locale' => 'en_GB',
+				'name'   => 'English',
+				'flag'   => 'gb',
+			),
+			array(
+				'code'   => 'en',
+				'locale' => 'en_US',
+				'name'   => 'English',
+				'flag'   => 'us',
+			),
+			array(
+				'code'   => 'de',
+				'locale' => 'de_DE',
+				'name'   => 'Deutsch',
+				'flag'   => 'de',
+			),
+			array(
+				'code'   => 'fr',
+				'locale' => 'fr_FR',
+				'name'   => 'Français',
+				'flag'   => 'fr',
+			),
+			array(
+				'code'   => 'es',
+				'locale' => 'es_ES',
+				'name'   => 'Español',
+				'flag'   => 'es',
+			),
+			array(
+				'code'   => 'it',
+				'locale' => 'it_IT',
+				'name'   => 'Italiano',
+				'flag'   => 'it',
+			),
+			array(
+				'code'   => 'pt',
+				'locale' => 'pt_PT',
+				'name'   => 'Português',
+				'flag'   => 'pt',
+			),
+			array(
+				'code'   => 'nl',
+				'locale' => 'nl_NL',
+				'name'   => 'Nederlands',
+				'flag'   => 'nl',
+			),
+			array(
+				'code'   => 'cs',
+				'locale' => 'cs_CZ',
+				'name'   => 'Čeština',
+				'flag'   => 'cz',
+			),
+			array(
+				'code'   => 'sk',
+				'locale' => 'sk_SK',
+				'name'   => 'Slovenčina',
+				'flag'   => 'sk',
+			),
+			array(
+				'code'   => 'uk',
+				'locale' => 'uk',
+				'name'   => 'Українська',
+				'flag'   => 'ua',
+			),
+			array(
+				'code'   => 'lt',
+				'locale' => 'lt_LT',
+				'name'   => 'Lietuvių',
+				'flag'   => 'lt',
+			),
+			array(
+				'code'   => 'sv',
+				'locale' => 'sv_SE',
+				'name'   => 'Svenska',
+				'flag'   => 'se',
+			),
+			array(
+				'code'   => 'da',
+				'locale' => 'da_DK',
+				'name'   => 'Dansk',
+				'flag'   => 'dk',
+			),
+			array(
+				'code'   => 'nb',
+				'locale' => 'nb_NO',
+				'name'   => 'Norsk bokmål',
+				'flag'   => 'no',
+			),
+			array(
+				'code'   => 'fi',
+				'locale' => 'fi',
+				'name'   => 'Suomi',
+				'flag'   => 'fi',
+			),
+			array(
+				'code'   => 'hu',
+				'locale' => 'hu_HU',
+				'name'   => 'Magyar',
+				'flag'   => 'hu',
+			),
+			array(
+				'code'   => 'ro',
+				'locale' => 'ro_RO',
+				'name'   => 'Română',
+				'flag'   => 'ro',
+			),
+			array(
+				'code'   => 'ar',
+				'locale' => 'ar',
+				'name'   => 'العربية',
+				'flag'   => 'sa',
+				'rtl'    => true,
+			),
+			array(
+				'code'   => 'he',
+				'locale' => 'he_IL',
+				'name'   => 'עברית',
+				'flag'   => 'il',
+				'rtl'    => true,
+			),
 		);
 	}
 }

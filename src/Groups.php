@@ -233,7 +233,16 @@ final class Groups {
 			}
 			$this->flush( $type, $id );
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$wpdb->update( $table, array( 'lang' => $lang ), array( 'object_type' => $type, 'object_id' => $id ), array( '%s' ), array( '%s', '%d' ) );
+			$wpdb->update(
+				$table,
+				array( 'lang' => $lang ),
+				array(
+					'object_type' => $type,
+					'object_id'   => $id,
+				),
+				array( '%s' ),
+				array( '%s', '%d' )
+			);
 			$this->flush( $type, $id );
 			return true;
 		}
@@ -298,7 +307,16 @@ final class Groups {
 		$this->flush( $type, $other );
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		$wpdb->update( Install::groups_table(), array( 'group_id' => $row_a['group_id'] ), array( 'object_type' => $type, 'object_id' => $other ), array( '%d' ), array( '%s', '%d' ) );
+		$wpdb->update(
+			Install::groups_table(),
+			array( 'group_id' => $row_a['group_id'] ),
+			array(
+				'object_type' => $type,
+				'object_id'   => $other,
+			),
+			array( '%d' ),
+			array( '%s', '%d' )
+		);
 		$this->flush( $type, $id );
 		$this->flush( $type, $other );
 
@@ -335,7 +353,16 @@ final class Groups {
 		for ( $attempt = 0; $attempt < 3 && ! $moved; $attempt++ ) {
 			$suppress = $wpdb->suppress_errors( true );
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$moved = (bool) $wpdb->update( Install::groups_table(), array( 'group_id' => $this->next_group_id() ), array( 'object_type' => $type, 'object_id' => (int) $id ), array( '%d' ), array( '%s', '%d' ) );
+			$moved = (bool) $wpdb->update(
+				Install::groups_table(),
+				array( 'group_id' => $this->next_group_id() ),
+				array(
+					'object_type' => $type,
+					'object_id'   => (int) $id,
+				),
+				array( '%d' ),
+				array( '%s', '%d' )
+			);
 			$wpdb->suppress_errors( $suppress );
 		}
 		wp_cache_delete( 'group:' . $type . ':' . $row['group_id'], self::CACHE_GROUP );
@@ -361,7 +388,14 @@ final class Groups {
 		$members = $this->get_translations( $type, $id );
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		$wpdb->delete( Install::groups_table(), array( 'object_type' => $type, 'object_id' => (int) $id ), array( '%s', '%d' ) );
+		$wpdb->delete(
+			Install::groups_table(),
+			array(
+				'object_type' => $type,
+				'object_id'   => (int) $id,
+			),
+			array( '%s', '%d' )
+		);
 		wp_cache_delete( 'group:' . $type . ':' . $row['group_id'], self::CACHE_GROUP );
 		foreach ( $members as $member_id ) {
 			wp_cache_delete( self::key( $type, $member_id ), self::CACHE_GROUP );

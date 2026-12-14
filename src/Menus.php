@@ -122,17 +122,17 @@ final class Menus {
 				'show'         => in_array( 'mg-show-flags', $classes, true ) ? 'flag_name' : 'name',
 			);
 			foreach ( $this->plugin->switcher()->items( $options ) as $index => $lang_item ) {
-				$copy                = clone $item;
-				$copy->ID            = (int) $item->ID * 100 + $index; // Unique within the menu.
-				$copy->db_id         = $copy->ID;
-				$copy->title         = ( 'flag_name' === $options['show'] && '' !== $lang_item['flag'] ? $lang_item['flag'] . ' ' : '' ) . $lang_item['name'];
-				$copy->url           = $lang_item['url'];
-				$copy->classes       = array_merge( $classes, array( 'mg-multilang-item', 'mg-multilang-item-' . $lang_item['code'] ), $lang_item['current'] ? array( 'current-lang' ) : array() );
-				$copy->mg_multilang  = $lang_item;
-				$copy->attr_title    = '';
-				$copy->current       = false;
+				$copy                   = clone $item;
+				$copy->ID               = (int) $item->ID * 100 + $index; // Unique within the menu.
+				$copy->db_id            = $copy->ID;
+				$copy->title            = ( 'flag_name' === $options['show'] && '' !== $lang_item['flag'] ? $lang_item['flag'] . ' ' : '' ) . $lang_item['name'];
+				$copy->url              = $lang_item['url'];
+				$copy->classes          = array_merge( $classes, array( 'mg-multilang-item', 'mg-multilang-item-' . $lang_item['code'] ), $lang_item['current'] ? array( 'current-lang' ) : array() );
+				$copy->mg_multilang     = $lang_item;
+				$copy->attr_title       = '';
+				$copy->current          = false;
 				$copy->menu_item_parent = $item->menu_item_parent;
-				$out[]               = $copy;
+				$out[]                  = $copy;
 			}
 			wp_enqueue_script( 'mg-multilang-switcher' );
 		}

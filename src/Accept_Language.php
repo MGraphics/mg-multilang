@@ -36,7 +36,7 @@ final class Accept_Language {
 			if ( '' === $part || ! preg_match( self::TAG, $part, $m ) ) {
 				continue;
 			}
-			$q = isset( $m[2] ) && '' !== $m[2] ? (float) $m[2] : 1.0;
+			$q = isset( $m[2] ) ? (float) $m[2] : 1.0;
 			if ( $q <= 0 ) {
 				continue;
 			}
@@ -49,7 +49,8 @@ final class Accept_Language {
 		usort(
 			$tags,
 			static function ( $a, $b ) {
-				return ( $b['q'] <=> $a['q'] ) ?: ( $a['index'] <=> $b['index'] );
+				$by_q = $b['q'] <=> $a['q'];
+				return 0 !== $by_q ? $by_q : $a['index'] <=> $b['index'];
 			}
 		);
 		return array_map(

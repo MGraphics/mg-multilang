@@ -389,7 +389,11 @@ final class Posts {
 			if ( is_wp_error( $created ) ) {
 				$existing = $created->get_error_data( 'term_exists' );
 				$tt       = $existing ? get_term( (int) $existing, self::TAXONOMY ) : null;
-				return ( $tt instanceof \WP_Term ) ? ( $this->tt_ids[ $lang ] = (int) $tt->term_taxonomy_id ) : 0;
+				if ( ! $tt instanceof \WP_Term ) {
+					return 0;
+				}
+				$this->tt_ids[ $lang ] = (int) $tt->term_taxonomy_id;
+				return $this->tt_ids[ $lang ];
 			}
 			$this->tt_ids[ $lang ] = (int) $created['term_taxonomy_id'];
 			return $this->tt_ids[ $lang ];
@@ -414,7 +418,7 @@ final class Posts {
 		$table        = Install::groups_table();
 		$placeholders = implode( ',', array_fill( 0, count( $types ), '%s' ) );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT p.ID FROM {$wpdb->posts} p LEFT JOIN {$table} g ON g.object_type = 'post' AND g.object_id = p.ID WHERE g.object_id IS NULL AND p.post_type IN ({$placeholders}) AND p.post_status NOT IN ('auto-draft','inherit') ORDER BY p.ID LIMIT %d", array_merge( $types, array( (int) $limit ) ) ) );
+		$ids   = $wpdb->get_col( $wpdb->prepare( "SELECT p.ID FROM {$wpdb->posts} p LEFT JOIN {$table} g ON g.object_type = 'post' AND g.object_id = p.ID WHERE g.object_id IS NULL AND p.post_type IN ({$placeholders}) AND p.post_status NOT IN ('auto-draft','inherit') ORDER BY p.ID LIMIT %d", array_merge( $types, array( (int) $limit ) ) ) );
 		$count = 0;
 		foreach ( (array) $ids as $id ) {
 			if ( true === $this->set_language( (int) $id, $default ) ) {

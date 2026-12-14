@@ -125,13 +125,14 @@ final class Seo_Plugins {
 	 * Lists the SEO plugin's sitemap index of every language in robots.txt.
 	 *
 	 * @param string $output Robots.txt.
-	 * @param bool   $public Whether the site is public.
+	 * @param bool   $is_public Whether the site is public.
 	 * @return string
 	 */
-	public function robots_txt( $output, $public ) {
+	public function robots_txt( $output, $is_public ) {
 		$yoast = defined( 'WPSEO_VERSION' ) && class_exists( 'WPSEO_Options' ) && \WPSEO_Options::get( 'enable_xml_sitemap' );
-		$rank  = class_exists( 'RankMath\\Helper' ) && method_exists( 'RankMath\\Helper', 'is_module_active' ) && \RankMath\Helper::is_module_active( 'sitemap' );
-		if ( ! $public || ( ! $yoast && ! $rank ) || ! $this->plugin->settings()->get( 'sitemaps' ) ) {
+		$check = array( 'RankMath\\Helper', 'is_module_active' );
+		$rank  = is_callable( $check ) && call_user_func( $check, 'sitemap' );
+		if ( ! $is_public || ( ! $yoast && ! $rank ) || ! $this->plugin->settings()->get( 'sitemaps' ) ) {
 			return $output;
 		}
 		foreach ( $this->plugin->languages()->codes() as $code ) {
@@ -186,8 +187,8 @@ final class Seo_Plugins {
 		}
 		if ( function_exists( 'wpseo_replace_vars' ) && defined( 'WPSEO_VERSION' ) ) {
 			$translated = (string) wpseo_replace_vars( $translated, array() );
-		} elseif ( class_exists( 'RankMath\\Helper' ) && method_exists( 'RankMath\\Helper', 'replace_vars' ) ) {
-			$translated = (string) \RankMath\Helper::replace_vars( $translated );
+		} elseif ( is_callable( array( 'RankMath\\Helper', 'replace_vars' ) ) ) {
+			$translated = (string) call_user_func( array( 'RankMath\\Helper', 'replace_vars' ), $translated );
 		}
 		return wp_strip_all_tags( $translated );
 	}

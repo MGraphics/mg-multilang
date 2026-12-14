@@ -98,7 +98,7 @@ final class Slugs {
 				'kind'  => 'leading',
 			);
 		}
-		$wp_rewrite = $wp_rewrite instanceof \WP_Rewrite ? $wp_rewrite : null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$wp_rewrite      = $wp_rewrite instanceof \WP_Rewrite ? $wp_rewrite : null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 		$bases['author'] = array(
 			'label' => __( 'Author archives', 'mg-multilang' ),
 			'slug'  => $wp_rewrite ? (string) $wp_rewrite->author_base : 'author',
@@ -109,12 +109,12 @@ final class Slugs {
 			'slug'  => $wp_rewrite ? (string) $wp_rewrite->search_base : 'search',
 			'kind'  => 'leading',
 		);
-		$bases['page'] = array(
+		$bases['page']   = array(
 			'label' => __( 'Pagination', 'mg-multilang' ),
 			'slug'  => $wp_rewrite ? (string) $wp_rewrite->pagination_base : 'page',
 			'kind'  => 'segment',
 		);
-		$bases['feed'] = array(
+		$bases['feed']   = array(
 			'label' => __( 'Feeds', 'mg-multilang' ),
 			'slug'  => $wp_rewrite ? (string) $wp_rewrite->feed_base : 'feed',
 			'kind'  => 'segment',

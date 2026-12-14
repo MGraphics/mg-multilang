@@ -26,6 +26,12 @@
 		"test": "phpunit",
 		"lint": "phpcs",
 		"analyse": "phpstan analyse --memory-limit=1G",
-		"gate:unserialize": "bash bin/gate-unserialize.sh"
+		"gate:unserialize": "bash bin/gate-unserialize.sh",
+		"ci": [
+			"@gate:unserialize",
+			"@lint",
+			"@analyse",
+			"@test"
+		]
 	}
 }

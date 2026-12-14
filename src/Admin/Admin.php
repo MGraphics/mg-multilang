@@ -105,7 +105,16 @@ final class Admin {
 	 * @return string
 	 */
 	public static function url( $tab = 'languages', $args = array() ) {
-		return add_query_arg( array_merge( array( 'page' => self::SLUG, 'tab' => $tab ), $args ), admin_url( 'admin.php' ) );
+		return add_query_arg(
+			array_merge(
+				array(
+					'page' => self::SLUG,
+					'tab'  => $tab,
+				),
+				$args
+			),
+			admin_url( 'admin.php' )
+		);
 	}
 
 	/**
@@ -302,7 +311,7 @@ final class Admin {
 	 */
 	private static function field( $key ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in guard().
-		return isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? trim( (string) wp_unslash( $_POST[ $key ] ) ) : '';
+		return isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? trim( sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) ) ) : '';
 	}
 
 	/**
@@ -312,8 +321,9 @@ final class Admin {
 	 * @return array<int|string, mixed>
 	 */
 	private static function field_array( $key ) {
+		// Strings may hold HTML, so the common filter is wp_kses_post; callers narrow it further.
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in guard().
-		return isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ? (array) wp_unslash( $_POST[ $key ] ) : array();
+		return isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ? (array) map_deep( wp_unslash( $_POST[ $key ] ), 'wp_kses_post' ) : array();
 	}
 
 	/**
@@ -336,7 +346,7 @@ final class Admin {
 			'active'   => '1' === self::field( 'active' ) || '' === $original,
 			'order'    => (int) self::field( 'order' ),
 		);
-		$clean = Languages::sanitize_language( $language );
+		$clean     = Languages::sanitize_language( $language );
 		if ( is_wp_error( $clean ) || ( '' === $original && isset( $all[ $clean['code'] ] ) ) || ( '' !== $original && ! isset( $all[ $original ] ) ) ) {
 			$this->back( 'languages', 'language_invalid' );
 			return;

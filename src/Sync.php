@@ -256,7 +256,14 @@ final class Sync {
 			if ( Posts::TAXONOMY === $taxonomy ) {
 				continue;
 			}
-			$ids = wp_get_object_terms( $from, $taxonomy, array( 'fields' => 'ids', 'lang' => 'all' ) );
+			$ids = wp_get_object_terms(
+				$from,
+				$taxonomy,
+				array(
+					'fields' => 'ids',
+					'lang'   => 'all',
+				)
+			);
 			if ( is_wp_error( $ids ) ) {
 				continue;
 			}

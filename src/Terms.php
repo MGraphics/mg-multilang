@@ -239,7 +239,7 @@ final class Terms {
 		$table        = Install::groups_table();
 		$placeholders = implode( ',', array_fill( 0, count( $taxonomies ), '%s' ) );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT tt.term_id FROM {$wpdb->term_taxonomy} tt LEFT JOIN {$table} g ON g.object_type = 'term' AND g.object_id = tt.term_id WHERE g.object_id IS NULL AND tt.taxonomy IN ({$placeholders}) ORDER BY tt.term_id LIMIT %d", array_merge( $taxonomies, array( (int) $limit ) ) ) );
+		$ids   = $wpdb->get_col( $wpdb->prepare( "SELECT tt.term_id FROM {$wpdb->term_taxonomy} tt LEFT JOIN {$table} g ON g.object_type = 'term' AND g.object_id = tt.term_id WHERE g.object_id IS NULL AND tt.taxonomy IN ({$placeholders}) ORDER BY tt.term_id LIMIT %d", array_merge( $taxonomies, array( (int) $limit ) ) ) );
 		$count = 0;
 		foreach ( (array) $ids as $id ) {
 			if ( true === $this->set_language( (int) $id, $default ) ) {

@@ -200,9 +200,9 @@ final class Router {
 	 * @return mixed
 	 */
 	public function with_language( $lang, callable $callback ) {
-		$previous          = array( $this->current, $this->explicit );
-		$this->current     = $lang;
-		$this->explicit    = true;
+		$previous       = array( $this->current, $this->explicit );
+		$this->current  = $lang;
+		$this->explicit = true;
 		try {
 			return $callback();
 		} finally {

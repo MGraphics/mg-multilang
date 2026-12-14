@@ -21,6 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * and lands as a draft, or as a revision when the translation is published. Only scalar
  * values are accepted; nothing is unserialized.
  */
+// phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM properties.
 final class Xliff {
 
 	const MAX_BYTES = 5242880;

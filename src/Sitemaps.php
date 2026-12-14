@@ -99,11 +99,11 @@ final class Sitemaps {
 	 * Lists every language's sitemap index in robots.txt.
 	 *
 	 * @param string $output Robots.txt content.
-	 * @param bool   $public Whether the site is public.
+	 * @param bool   $is_public Whether the site is public.
 	 * @return string
 	 */
-	public function robots_txt( $output, $public ) {
-		if ( ! $public || ! $this->enabled() || ! function_exists( 'wp_sitemaps_get_server' ) || ! wp_sitemaps_get_server()->sitemaps_enabled() ) {
+	public function robots_txt( $output, $is_public ) {
+		if ( ! $is_public || ! $this->enabled() || ! function_exists( 'wp_sitemaps_get_server' ) || ! wp_sitemaps_get_server()->sitemaps_enabled() ) {
 			return $output;
 		}
 		foreach ( $this->plugin->languages()->all() as $code => $language ) {

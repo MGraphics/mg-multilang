@@ -94,9 +94,15 @@ final class Content {
 			return null;
 		}
 		if ( 'term' === $kind ) {
-			return current_user_can( 'edit_term', $from ) ? array( 'from' => $from, 'lang' => $lang ) : null;
+			return current_user_can( 'edit_term', $from ) ? array(
+				'from' => $from,
+				'lang' => $lang,
+			) : null;
 		}
-		return current_user_can( 'edit_post', $from ) ? array( 'from' => $from, 'lang' => $lang ) : null;
+		return current_user_can( 'edit_post', $from ) ? array(
+			'from' => $from,
+			'lang' => $lang,
+		) : null;
 	}
 
 	/**
