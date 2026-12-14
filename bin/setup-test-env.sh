@@ -2,7 +2,12 @@
 # Builds a disposable WordPress test environment without Docker or MySQL:
 # WordPress core + the SQLite Database Integration drop-in.
 #
-#   bin/setup-test-env.sh <env-dir> [wp-version]
+#   bin/setup-test-env.sh [--reset] [env-dir] [wp-version]
+#
+# env-dir defaults to .test-env/ in the plugin folder (ignored by git). It must be a
+# folder named .test-env or mg-multilang-env, so a typo can never point --reset at a
+# real directory. --reset deletes only the WordPress copies inside it (tests/, site/)
+# and keeps the downloads.
 #
 # Creates:
 #   <env-dir>/tests/wordpress      core for the PHPUnit WP test suite
@@ -11,11 +16,41 @@
 # and records the path in .env.test (ignored by git).
 set -euo pipefail
 
-ENV_DIR="${1:?usage: setup-test-env.sh <env-dir> [wp-version]}"
-WP_VERSION="${2:-7.2}"
+RESET=0
+if [ "${1:-}" = "--reset" ]; then
+	RESET=1
+	shift
+fi
 PLUGIN_DIR="$(cd "$(dirname "$0")/.." && pwd -P)"
+ENV_DIR="${1:-$PLUGIN_DIR/.test-env}"
+WP_VERSION="${2:-7.2}"
+
+case "$(basename "$ENV_DIR")" in
+	.test-env | mg-multilang-env) ;;
+	*)
+		echo "Refusing: the environment folder must be named .test-env or mg-multilang-env (got $ENV_DIR)." >&2
+		exit 2
+		;;
+esac
 mkdir -p "$ENV_DIR"
 ENV_DIR="$(cd "$ENV_DIR" && pwd -P)"
+
+if [ "$RESET" = 1 ]; then
+	HERE="$(pwd -P)"
+	case "$HERE/" in
+		"$ENV_DIR"/tests/* | "$ENV_DIR"/site/*)
+			echo "Refusing to reset: the current directory is inside the environment." >&2
+			exit 2
+			;;
+	esac
+	for sub in tests site; do
+		target="$ENV_DIR/$sub"
+		# Delete only real directories directly inside the environment, never a link.
+		if [ -d "$target" ] && [ ! -L "$target" ] && [ "$(dirname "$target")" = "$ENV_DIR" ]; then
+			rm -rf -- "$target"
+		fi
+	done
+fi
 DL="$ENV_DIR/downloads"
 mkdir -p "$DL"
 
