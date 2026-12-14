@@ -12,8 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Manages languages, translations, strings, XLIFF and DeepL from the command line.
  *
- * WP-CLI runs with full site access, like an administrator. Files are read and written
- * only at the paths given on the command line.
+ * Files are read and written only at the paths given on the command line.
  */
 final class Cli {
 
@@ -517,6 +516,8 @@ final class Cli {
 
 	/**
 	 * Assigns the default language to content without one.
+	 *
+	 * @subcommand assign-default
 	 *
 	 * @return void
 	 */
