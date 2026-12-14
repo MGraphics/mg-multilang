@@ -32,6 +32,13 @@
 			"@lint",
 			"@analyse",
 			"@test"
+		],
+		"i18n": [
+			"wp i18n make-pot . languages/mg-multilang.pot --slug=mg-multilang --domain=mg-multilang --exclude=vendor,node_modules,.test-env,tests --skip-audit",
+			"wp i18n update-po languages/mg-multilang.pot languages",
+			"wp i18n make-mo languages",
+			"wp i18n make-json languages --no-purge",
+			"wp i18n make-php languages"
 		]
 	}
 }

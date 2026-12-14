@@ -1,0 +1,1073 @@
+# Copyright (C) 2026 MGraphics
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: MG Multilang 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mg-multilang\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-14T13:45:45+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: mg-multilang\n"
+
+#. Plugin Name of the plugin
+#: mg-multilang.php
+msgid "MG Multilang"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: mg-multilang.php
+msgid "https://mgraphics.com.pl/"
+msgstr ""
+
+#. Description of the plugin
+#: mg-multilang.php
+msgid "Multilingual content for WordPress: languages, translations, language URLs, switcher, hreflang, sitemaps, string translation, duplicate and sync, translated slugs, DeepL, XLIFF and WP-CLI."
+msgstr ""
+
+#. Author of the plugin
+#: mg-multilang.php
+msgid "MGraphics"
+msgstr ""
+
+#: src/Admin/Admin.php:96
+#: src/Admin/Admin.php:142
+#: blocks/language-switcher/index.js:22
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Admin.php:126
+#: src/Admin/Admin.php:140
+#: src/Admin/Admin.php:181
+#: src/Admin/Content.php:298
+#: src/Admin/Content.php:302
+#: src/Menus.php:186
+msgid "Languages"
+msgstr ""
+
+#: src/Admin/Admin.php:141
+msgid "Strings"
+msgstr ""
+
+#: src/Admin/Admin.php:143
+msgid "URL slugs"
+msgstr ""
+
+#: src/Admin/Admin.php:144
+msgid "Tools"
+msgstr ""
+
+#: src/Admin/Admin.php:177
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: src/Admin/Admin.php:215
+msgid "Language saved."
+msgstr ""
+
+#: src/Admin/Admin.php:216
+msgid "Language deleted."
+msgstr ""
+
+#: src/Admin/Admin.php:217
+msgid "This language still has content. Deactivate it instead, or move its content first."
+msgstr ""
+
+#: src/Admin/Admin.php:218
+msgid "The default language cannot be deleted."
+msgstr ""
+
+#: src/Admin/Admin.php:219
+msgid "The language was not saved: check the code, locale and name."
+msgstr ""
+
+#: src/Admin/Admin.php:220
+msgid "Default language changed."
+msgstr ""
+
+#: src/Admin/Admin.php:221
+msgid "Translations saved."
+msgstr ""
+
+#: src/Admin/Admin.php:222
+msgid "String removed."
+msgstr ""
+
+#: src/Admin/Admin.php:223
+msgid "Settings saved."
+msgstr ""
+
+#: src/Admin/Admin.php:224
+msgid "Content without a language now has the default language."
+msgstr ""
+
+#: src/Admin/Admin.php:225
+msgid "XLIFF file imported. Translations land as drafts, or as revisions of published translations."
+msgstr ""
+
+#: src/Admin/Admin.php:226
+msgid "The XLIFF file could not be imported."
+msgstr ""
+
+#: src/Admin/Admin.php:227
+#: src/Admin/Content.php:450
+#: src/Xliff.php:156
+#: src/Xliff.php:177
+msgid "Nothing to export."
+msgstr ""
+
+#: src/Admin/Admin.php:258
+#: src/Admin/Views.php:102
+msgid "Edit"
+msgstr ""
+
+#: src/Admin/Admin.php:276
+#: src/Admin/Admin.php:533
+#: src/Rest.php:278
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: src/Admin/Content.php:165
+#: src/Admin/Content.php:194
+#: src/Admin/Content.php:469
+#: src/Admin/Content.php:505
+#: src/Admin/Views.php:72
+#: src/Switcher.php:285
+#: src/Switcher.php:293
+#: assets/js/block-language.js:33
+#: assets/js/editor.js:262
+#: assets/js/editor.js:286
+msgid "Language"
+msgstr ""
+
+#: src/Admin/Content.php:225
+#: src/Admin/Content.php:518
+msgid "exists"
+msgstr ""
+
+#: src/Admin/Content.php:228
+#: src/Admin/Content.php:528
+#: assets/js/editor.js:247
+msgid "Add"
+msgstr ""
+
+#. translators: %s: language
+#: src/Admin/Content.php:330
+#, php-format
+msgid "Edit the %s translation"
+msgstr ""
+
+#. translators: %s: language
+#: src/Admin/Content.php:334
+#, php-format
+msgid "Add a %s translation"
+msgstr ""
+
+#: src/Admin/Content.php:352
+msgid "Filter by language"
+msgstr ""
+
+#: src/Admin/Content.php:353
+#: src/Admin/Content.php:594
+#: assets/js/block-language.js:18
+msgid "All languages"
+msgstr ""
+
+#. translators: %s: language name
+#: src/Admin/Content.php:369
+#, php-format
+msgid "Duplicate as translation: %s"
+msgstr ""
+
+#. translators: %s: language name
+#: src/Admin/Content.php:373
+#, php-format
+msgid "Export XLIFF for translation into: %s"
+msgstr ""
+
+#. translators: 1: created drafts, 2: skipped posts
+#: src/Admin/Content.php:448
+#, php-format
+msgid "%1$d translation drafts created, %2$d skipped (already translated or not allowed)."
+msgstr ""
+
+#. translators: %s: term name
+#: src/Admin/Content.php:475
+#, php-format
+msgid "This term will be the translation of \"%s\"."
+msgstr ""
+
+#: src/Admin/Views.php:69
+msgid "Configured languages"
+msgstr ""
+
+#: src/Admin/Views.php:73
+msgid "Code (URL)"
+msgstr ""
+
+#: src/Admin/Views.php:74
+msgid "Locale"
+msgstr ""
+
+#: src/Admin/Views.php:75
+msgid "Content"
+msgstr ""
+
+#: src/Admin/Views.php:76
+msgid "Status"
+msgstr ""
+
+#: src/Admin/Views.php:77
+msgid "Actions"
+msgstr ""
+
+#: src/Admin/Views.php:86
+#: src/Admin/Views.php:442
+msgid "Default"
+msgstr ""
+
+#. translators: 1: number of posts, 2: number of terms
+#: src/Admin/Views.php:97
+#, php-format
+msgid "%1$d posts, %2$d terms"
+msgstr ""
+
+#: src/Admin/Views.php:100
+msgid "Active"
+msgstr ""
+
+#: src/Admin/Views.php:100
+msgid "Inactive"
+msgstr ""
+
+#: src/Admin/Views.php:106
+msgid "Make default"
+msgstr ""
+
+#: src/Admin/Views.php:111
+msgid "Delete"
+msgstr ""
+
+#: src/Admin/Views.php:120
+msgid "The default language has no URL prefix: its pages keep their current addresses. Other languages live under /code/."
+msgstr ""
+
+#: src/Admin/Views.php:123
+msgid "Edit language"
+msgstr ""
+
+#: src/Admin/Views.php:123
+msgid "Add a language"
+msgstr ""
+
+#: src/Admin/Views.php:129
+msgid "Choose a language"
+msgstr ""
+
+#: src/Admin/Views.php:131
+msgid "— or fill in the fields —"
+msgstr ""
+
+#: src/Admin/Views.php:139
+msgid "Code (URL prefix)"
+msgstr ""
+
+#: src/Admin/Views.php:142
+msgid "The code cannot change once content uses it."
+msgstr ""
+
+#: src/Admin/Views.php:146
+msgid "WordPress locale"
+msgstr ""
+
+#: src/Admin/Views.php:150
+msgid "Name"
+msgstr ""
+
+#: src/Admin/Views.php:154
+msgid "hreflang (optional)"
+msgstr ""
+
+#: src/Admin/Views.php:158
+msgid "Flag (country code, e.g. gb)"
+msgstr ""
+
+#: src/Admin/Views.php:162
+msgid "Order"
+msgstr ""
+
+#: src/Admin/Views.php:166
+msgid "Right-to-left script"
+msgstr ""
+
+#: src/Admin/Views.php:167
+msgid "Active (visible on the site)"
+msgstr ""
+
+#: src/Admin/Views.php:170
+msgid "Save language"
+msgstr ""
+
+#: src/Admin/Views.php:170
+msgid "Add language"
+msgstr ""
+
+#: src/Admin/Views.php:172
+msgid "Cancel"
+msgstr ""
+
+#: src/Admin/Views.php:214
+msgid "Search strings"
+msgstr ""
+
+#: src/Admin/Views.php:215
+msgid "Search…"
+msgstr ""
+
+#: src/Admin/Views.php:217
+msgid "All groups"
+msgstr ""
+
+#: src/Admin/Views.php:222
+msgid "Filter"
+msgstr ""
+
+#: src/Admin/Views.php:225
+msgid "No strings yet. Themes and plugins register them with mg_multilang_register_string(); the site title and tagline are always here."
+msgstr ""
+
+#: src/Admin/Views.php:233
+msgid "String"
+msgstr ""
+
+#: src/Admin/Views.php:270
+msgid "Save translations"
+msgstr ""
+
+#: src/Admin/Views.php:290
+msgid "Translated content"
+msgstr ""
+
+#: src/Admin/Views.php:303
+msgid "Translated taxonomies"
+msgstr ""
+
+#: src/Admin/Views.php:316
+msgid "Browser language detection"
+msgstr ""
+
+#: src/Admin/Views.php:318
+msgid "Off"
+msgstr ""
+
+#: src/Admin/Views.php:319
+msgid "Server redirect (302) on the first visit of the home page"
+msgstr ""
+
+#: src/Admin/Views.php:320
+msgid "JavaScript redirect (keeps the home page cacheable)"
+msgstr ""
+
+#: src/Admin/Views.php:321
+msgid "Only the home page is redirected, never deep links, bots or visitors coming from this site. Behind Cloudflare, server mode needs a cache rule that bypasses the cache for the exact home path."
+msgstr ""
+
+#: src/Admin/Views.php:325
+msgid "Paths without language"
+msgstr ""
+
+#: src/Admin/Views.php:328
+msgid "One path per line, e.g. activate or .well-known. These paths are never prefixed or redirected. wp-admin, wp-json and wp-login.php are always excluded."
+msgstr ""
+
+#: src/Admin/Views.php:332
+msgid "Synchronize between translations"
+msgstr ""
+
+#: src/Admin/Views.php:337
+msgid "Saving a post copies these fields to its translations that you can edit. SEO titles and descriptions are never synchronized."
+msgstr ""
+
+#: src/Admin/Views.php:341
+msgid "Media"
+msgstr ""
+
+#: src/Admin/Views.php:342
+msgid "Translate alternative text, caption and title of media files"
+msgstr ""
+
+#: src/Admin/Views.php:345
+msgid "Sitemaps"
+msgstr ""
+
+#: src/Admin/Views.php:346
+msgid "One sitemap per language (/wp-sitemap.xml, /en/wp-sitemap.xml …)"
+msgstr ""
+
+#: src/Admin/Views.php:349
+msgid "Text domains"
+msgstr ""
+
+#: src/Admin/Views.php:352
+msgid "Strings registered with one of these text domains as group override the theme translation files (.mo)."
+msgstr ""
+
+#: src/Admin/Views.php:356
+msgid "DeepL"
+msgstr ""
+
+#: src/Admin/Views.php:359
+msgid "Key present"
+msgstr ""
+
+#. translators: 1: characters used, 2: character limit
+#: src/Admin/Views.php:364
+#, php-format
+msgid "%1$s of %2$s characters used this period."
+msgstr ""
+
+#: src/Admin/Views.php:369
+msgid "Key absent"
+msgstr ""
+
+#: src/Admin/Views.php:370
+msgid "Add <code>define( 'MG_MULTILANG_DEEPL_KEY', '…' );</code> to wp-config.php. The key is never stored in the database or shown here."
+msgstr ""
+
+#: src/Admin/Views.php:373
+msgid "Formality"
+msgstr ""
+
+#. translators: %s: language name
+#: src/Admin/Views.php:390
+#, php-format
+msgid "Glossary ID for %s"
+msgstr ""
+
+#. translators: %s: number of characters
+#: src/Admin/Views.php:399
+#, php-format
+msgid "Characters billed by this site so far: %s"
+msgstr ""
+
+#: src/Admin/Views.php:405
+msgid "Uninstall"
+msgstr ""
+
+#: src/Admin/Views.php:406
+msgid "Delete languages, translation links and strings when the plugin is deleted"
+msgstr ""
+
+#: src/Admin/Views.php:409
+msgid "Save settings"
+msgstr ""
+
+#: src/Admin/Views.php:421
+msgid "Categories, tags and other taxonomies"
+msgstr ""
+
+#: src/Admin/Views.php:422
+msgid "Custom fields"
+msgstr ""
+
+#: src/Admin/Views.php:423
+msgid "Featured image"
+msgstr ""
+
+#: src/Admin/Views.php:424
+msgid "Page template"
+msgstr ""
+
+#: src/Admin/Views.php:425
+msgid "Page order"
+msgstr ""
+
+#: src/Admin/Views.php:426
+msgid "Page parent"
+msgstr ""
+
+#: src/Admin/Views.php:427
+msgid "Published date"
+msgstr ""
+
+#: src/Admin/Views.php:428
+msgid "Comment status"
+msgstr ""
+
+#: src/Admin/Views.php:429
+msgid "Ping status"
+msgstr ""
+
+#: src/Admin/Views.php:430
+msgid "Sticky posts"
+msgstr ""
+
+#: src/Admin/Views.php:431
+msgid "Post format"
+msgstr ""
+
+#: src/Admin/Views.php:443
+msgid "More formal"
+msgstr ""
+
+#: src/Admin/Views.php:444
+msgid "Less formal"
+msgstr ""
+
+#: src/Admin/Views.php:445
+msgid "More formal where available"
+msgstr ""
+
+#: src/Admin/Views.php:446
+msgid "Less formal where available"
+msgstr ""
+
+#: src/Admin/Views.php:463
+msgid "Allow the same slug in different languages (e.g. /kontakt/ and /de/kontakt/)"
+msgstr ""
+
+#: src/Admin/Views.php:464
+msgid "Translated URL bases"
+msgstr ""
+
+#: src/Admin/Views.php:465
+msgid "Leave a field empty to keep the original base. Changes take effect immediately; old URLs redirect to the new ones."
+msgstr ""
+
+#: src/Admin/Views.php:468
+msgid "Base"
+msgstr ""
+
+#: src/Admin/Views.php:496
+msgid "Save URL slugs"
+msgstr ""
+
+#: src/Admin/Views.php:512
+msgid "Content without a language"
+msgstr ""
+
+#: src/Admin/Views.php:513
+msgid "Gives the default language to posts, pages and terms created before the plugin was active."
+msgstr ""
+
+#: src/Admin/Views.php:515
+msgid "Assign the default language"
+msgstr ""
+
+#: src/Admin/Views.php:519
+msgid "Export strings (XLIFF)"
+msgstr ""
+
+#: src/Admin/Views.php:520
+msgid "Posts and pages export from their list with the bulk action \"Export XLIFF\"."
+msgstr ""
+
+#: src/Admin/Views.php:533
+msgid "Download"
+msgstr ""
+
+#: src/Admin/Views.php:537
+msgid "Import XLIFF"
+msgstr ""
+
+#: src/Admin/Views.php:538
+msgid "Translated posts land as drafts, or as revisions when the translation is already published."
+msgstr ""
+
+#: src/Admin/Views.php:541
+msgid "Import"
+msgstr ""
+
+#: src/DeepL.php:150
+msgid "No DeepL key. Define MG_MULTILANG_DEEPL_KEY in wp-config.php."
+msgstr ""
+
+#: src/DeepL.php:154
+#: src/Groups.php:220
+#: src/Strings.php:261
+#: src/Sync.php:144
+#: src/Xliff.php:124
+#: src/Xliff.php:170
+msgid "Unknown language."
+msgstr ""
+
+#: src/DeepL.php:159
+msgid "The text is too long for one DeepL request."
+msgstr ""
+
+#: src/DeepL.php:203
+#: src/DeepL.php:262
+msgid "DeepL could not be reached."
+msgstr ""
+
+#: src/DeepL.php:211
+msgid "DeepL rejected the key."
+msgstr ""
+
+#: src/DeepL.php:212
+msgid "The DeepL quota is used up."
+msgstr ""
+
+#: src/DeepL.php:213
+msgid "Too many DeepL requests; try again later."
+msgstr ""
+
+#: src/DeepL.php:215
+msgid "DeepL returned an error."
+msgstr ""
+
+#: src/DeepL.php:224
+msgid "DeepL returned an incomplete answer."
+msgstr ""
+
+#: src/DeepL.php:240
+msgid "No DeepL key."
+msgstr ""
+
+#: src/DeepL.php:322
+msgid "DeepL changed the block markup, so the result was not saved."
+msgstr ""
+
+#: src/DeepL.php:337
+#: src/Xliff.php:520
+msgid "Post not found."
+msgstr ""
+
+#: src/Groups.php:217
+msgid "Invalid object."
+msgstr ""
+
+#: src/Groups.php:232
+msgid "Another translation in this group already uses that language."
+msgstr ""
+
+#: src/Groups.php:272
+msgid "The language could not be saved."
+msgstr ""
+
+#: src/Groups.php:294
+msgid "Both objects need a language before they can be linked."
+msgstr ""
+
+#: src/Groups.php:297
+msgid "An object cannot be its own translation."
+msgstr ""
+
+#: src/Groups.php:304
+msgid "This group already has a translation in that language."
+msgstr ""
+
+#: src/Groups.php:344
+msgid "This object has no language."
+msgstr ""
+
+#: src/Languages.php:212
+msgid "The language code must look like \"en\" or \"pt-br\"."
+msgstr ""
+
+#: src/Languages.php:216
+msgid "The locale must look like \"en_GB\" or \"de_DE\"."
+msgstr ""
+
+#: src/Languages.php:221
+msgid "The language name is required."
+msgstr ""
+
+#: src/Languages.php:228
+msgid "The hreflang value must look like \"en\" or \"en-GB\"."
+msgstr ""
+
+#: src/Languages.php:232
+msgid "The flag must be a two-letter country code such as \"gb\"."
+msgstr ""
+
+#: src/Languages.php:273
+msgid "Invalid language data."
+msgstr ""
+
+#: src/Languages.php:280
+msgid "Each language code can be used only once."
+msgstr ""
+
+#: src/Languages.php:285
+msgid "Too many languages."
+msgstr ""
+
+#: src/Languages.php:289
+msgid "Choose a default language from the list."
+msgstr ""
+
+#: src/Languages.php:300
+msgid "The languages could not be saved."
+msgstr ""
+
+#: src/Media.php:108
+msgid "Alternative text"
+msgstr ""
+
+#: src/Media.php:109
+msgid "Caption"
+msgstr ""
+
+#: src/Media.php:110
+msgid "Title"
+msgstr ""
+
+#. translators: 1: menu location name, 2: language name
+#: src/Menus.php:70
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: src/Menus.php:167
+#: src/Menus.php:183
+#: src/Switcher_Widget.php:23
+msgid "Language switcher"
+msgstr ""
+
+#: src/Menus.php:191
+msgid "Expands into one link per language. CSS classes: mg-hide-current, mg-show-flags."
+msgstr ""
+
+#: src/Menus.php:194
+msgid "Add to Menu"
+msgstr ""
+
+#: src/Posts.php:222
+msgid "This content type is not translated."
+msgstr ""
+
+#: src/Posts.php:257
+#: src/Rest.php:588
+msgid "Translations must be of the same, translated content type."
+msgstr ""
+
+#: src/Rest.php:267
+msgid "Invalid post ID."
+msgstr ""
+
+#: src/Rest.php:356
+#: src/Rest.php:399
+msgid "Machine translation is not configured."
+msgstr ""
+
+#: src/Rest.php:415
+msgid "Term does not exist."
+msgstr ""
+
+#: src/Rest.php:591
+msgid "This post already has translations."
+msgstr ""
+
+#: src/Rest.php:753
+msgid "Language code."
+msgstr ""
+
+#: src/Rest.php:774
+msgid "Translations the requester can read: language code => post ID."
+msgstr ""
+
+#: src/Rest.php:816
+msgid "Limit results to a language code, or \"all\"."
+msgstr ""
+
+#. translators: %s: post type name
+#: src/Slugs.php:74
+#, php-format
+msgid "%s (single)"
+msgstr ""
+
+#. translators: %s: post type name
+#: src/Slugs.php:83
+#, php-format
+msgid "%s (archive)"
+msgstr ""
+
+#: src/Slugs.php:103
+msgid "Author archives"
+msgstr ""
+
+#: src/Slugs.php:108
+#: assets/js/editor.js:61
+msgid "Search"
+msgstr ""
+
+#: src/Slugs.php:113
+msgid "Pagination"
+msgstr ""
+
+#: src/Slugs.php:118
+msgid "Feeds"
+msgstr ""
+
+#: src/Strings.php:267
+msgid "Unknown string."
+msgstr ""
+
+#: src/Switcher_Widget.php:25
+msgid "Links to this page in the other languages."
+msgstr ""
+
+#: src/Switcher_Widget.php:65
+msgid "Title:"
+msgstr ""
+
+#: src/Switcher_Widget.php:69
+#: blocks/language-switcher/index.js:24
+msgid "Display"
+msgstr ""
+
+#: src/Switcher_Widget.php:71
+#: blocks/language-switcher/index.js:27
+msgid "List"
+msgstr ""
+
+#: src/Switcher_Widget.php:72
+#: blocks/language-switcher/index.js:28
+msgid "Dropdown"
+msgstr ""
+
+#: src/Switcher_Widget.php:76
+#: blocks/language-switcher/index.js:35
+msgid "Show"
+msgstr ""
+
+#: src/Switcher_Widget.php:85
+#: blocks/language-switcher/index.js:49
+msgid "Hide the current language"
+msgstr ""
+
+#: src/Switcher_Widget.php:87
+#: blocks/language-switcher/index.js:56
+msgid "Hide languages without a translation of this page"
+msgstr ""
+
+#: src/Switcher_Widget.php:100
+#: blocks/language-switcher/index.js:38
+msgid "Language name"
+msgstr ""
+
+#: src/Switcher_Widget.php:101
+#: blocks/language-switcher/index.js:39
+msgid "Language code"
+msgstr ""
+
+#: src/Switcher_Widget.php:102
+#: blocks/language-switcher/index.js:40
+msgid "Flag"
+msgstr ""
+
+#: src/Switcher_Widget.php:103
+#: blocks/language-switcher/index.js:41
+msgid "Flag and name"
+msgstr ""
+
+#: src/Switcher_Widget.php:104
+#: blocks/language-switcher/index.js:42
+msgid "Flag and code"
+msgstr ""
+
+#: src/Sync.php:120
+#: src/Sync.php:141
+msgid "This content cannot be translated."
+msgstr ""
+
+#: src/Sync.php:124
+msgid "You cannot translate this content."
+msgstr ""
+
+#: src/Sync.php:147
+msgid "The source has no language."
+msgstr ""
+
+#: src/Sync.php:150
+msgid "A translation in this language already exists."
+msgstr ""
+
+#: src/Terms.php:140
+msgid "This taxonomy is not translated."
+msgstr ""
+
+#: src/Terms.php:160
+msgid "Translations must be terms of the same translated taxonomy."
+msgstr ""
+
+#: src/Xliff.php:286
+msgid "The file is empty."
+msgstr ""
+
+#: src/Xliff.php:289
+msgid "The file is too large (5 MB at most)."
+msgstr ""
+
+#: src/Xliff.php:292
+msgid "Files with a DOCTYPE or entities are refused."
+msgstr ""
+
+#: src/Xliff.php:300
+msgid "This is not a valid XLIFF file."
+msgstr ""
+
+#: src/Xliff.php:366
+msgid "The target language of this file is not configured."
+msgstr ""
+
+#: src/Xliff.php:378
+msgid "Unknown file."
+msgstr ""
+
+#: src/Xliff.php:399
+msgid "You cannot change string translations."
+msgstr ""
+
+#. translators: %d: number of strings
+#: src/Xliff.php:422
+#, php-format
+msgid "%d string imported."
+msgid_plural "%d strings imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Xliff.php:440
+msgid "The source post does not exist or you cannot read it."
+msgstr ""
+
+#: src/Xliff.php:495
+msgid "Choose another language than the source."
+msgstr ""
+
+#: src/Xliff.php:516
+msgid "You cannot edit the translation."
+msgstr ""
+
+#: src/Xliff.php:535
+msgid "The revision could not be saved."
+msgstr ""
+
+#: assets/js/block-language.js:35
+msgid "Show this block in"
+msgstr ""
+
+#: assets/js/editor.js:21
+msgid "Something went wrong."
+msgstr ""
+
+#: assets/js/editor.js:26
+msgid "Published"
+msgstr ""
+
+#: assets/js/editor.js:27
+#: assets/js/editor.js:31
+msgid "Draft"
+msgstr ""
+
+#: assets/js/editor.js:28
+msgid "Pending"
+msgstr ""
+
+#: assets/js/editor.js:29
+msgid "Scheduled"
+msgstr ""
+
+#: assets/js/editor.js:30
+msgid "Private"
+msgstr ""
+
+#: assets/js/editor.js:56
+msgid "Find an existing post"
+msgstr ""
+
+#: assets/js/editor.js:62
+msgid "Nothing found."
+msgstr ""
+
+#: assets/js/editor.js:162
+msgid "Machine translation saved as a draft."
+msgstr ""
+
+#: assets/js/editor.js:162
+msgid "Translation draft created."
+msgstr ""
+
+#: assets/js/editor.js:180
+msgid "The translation is published, so the machine translation was saved as a revision. Review it under Revisions."
+msgstr ""
+
+#: assets/js/editor.js:181
+msgid "Machine translation saved."
+msgstr ""
+
+#: assets/js/editor.js:230
+msgid "(no title)"
+msgstr ""
+
+#: assets/js/editor.js:236
+msgid "Translate with DeepL"
+msgstr ""
+
+#: assets/js/editor.js:238
+msgid "Unlink"
+msgstr ""
+
+#: assets/js/editor.js:242
+msgid "A translation exists that you cannot open."
+msgstr ""
+
+#: assets/js/editor.js:248
+msgid "Duplicate"
+msgstr ""
+
+#: assets/js/editor.js:250
+msgid "Link existing"
+msgstr ""
+
+#: assets/js/editor.js:269
+msgid "Save the post once to add translations."
+msgstr ""
+
+#: assets/js/editor.js:270
+msgid "Translations"
+msgstr ""
+
+#: assets/js/editor.js:273
+msgid "Keep content in sync"
+msgstr ""
+
+#: assets/js/editor.js:274
+msgid "Title, content and excerpt are copied between the translations that have this option on."
+msgstr ""
+
+#: blocks/language-switcher/block.json
+msgctxt "block title"
+msgid "Language switcher"
+msgstr ""
+
+#: blocks/language-switcher/block.json
+msgctxt "block description"
+msgid "Links to this page in the other languages."
+msgstr ""
+
+#: blocks/language-switcher/block.json
+msgctxt "block keyword"
+msgid "language"
+msgstr ""
+
+#: blocks/language-switcher/block.json
+msgctxt "block keyword"
+msgid "translation"
+msgstr ""
+
+#: blocks/language-switcher/block.json
+msgctxt "block keyword"
+msgid "multilingual"
+msgstr ""
+
+#: blocks/language-switcher/block.json
+msgctxt "block keyword"
+msgid "język"
+msgstr ""
