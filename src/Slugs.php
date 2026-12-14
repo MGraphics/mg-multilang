@@ -9,6 +9,9 @@ final class Slugs {
 		$this->plugin = $plugin;
 	}
 	public function register() {}
+	public function translate_url( $url, $lang ) {
+		return $url;
+	}
 	public function find_page_by_path( $path, $lang ) {
 		return 0;
 	}

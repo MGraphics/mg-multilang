@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mg-multilang/language-switcher",
+	"title": "Language switcher",
+	"category": "widgets",
+	"icon": "translation",
+	"description": "Links to this page in the other languages.",
+	"keywords": [ "language", "translation", "multilingual", "język" ],
+	"textdomain": "mg-multilang",
+	"attributes": {
+		"display": {
+			"type": "string",
+			"enum": [ "list", "dropdown" ],
+			"default": "list"
+		},
+		"show": {
+			"type": "string",
+			"enum": [ "name", "code", "flag", "flag_name", "flag_code" ],
+			"default": "name"
+		},
+		"hideCurrent": {
+			"type": "boolean",
+			"default": false
+		},
+		"hideUntranslated": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right" ],
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true },
+		"color": { "text": true, "link": true, "background": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "mg-multilang-switcher",
+	"viewScript": "mg-multilang-switcher"
+}

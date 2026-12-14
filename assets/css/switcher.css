@@ -1,0 +1,10 @@
+.mg-multilang-switcher__list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5em 1em}
+.mg-multilang-switcher__link{text-decoration:none}
+.mg-multilang-switcher__item.is-current .mg-multilang-switcher__link{font-weight:600}
+.mg-multilang-switcher__flag{margin-inline-end:.35em}
+.mg-multilang-switcher--dropdown details{position:relative;display:inline-block}
+.mg-multilang-switcher--dropdown summary{cursor:pointer;list-style:none}
+.mg-multilang-switcher--dropdown summary::-webkit-details-marker{display:none}
+.mg-multilang-switcher--dropdown summary::after{content:"";display:inline-block;margin-inline-start:.4em;border:.3em solid transparent;border-top-color:currentColor;vertical-align:-.1em}
+.mg-multilang-switcher--dropdown .mg-multilang-switcher__list{position:absolute;z-index:100;flex-direction:column;gap:0;min-width:100%;padding:.4em 0;background:var(--wp--preset--color--base,#fff);box-shadow:0 4px 16px rgba(0,0,0,.12);border-radius:4px}
+.mg-multilang-switcher--dropdown .mg-multilang-switcher__link{display:block;padding:.35em .9em;white-space:nowrap}
