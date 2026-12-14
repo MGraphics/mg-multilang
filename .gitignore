@@ -6,3 +6,4 @@
 /.env.test
 .DS_Store
 /.test-env/
+/build/

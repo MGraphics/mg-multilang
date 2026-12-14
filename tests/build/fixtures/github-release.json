@@ -1,0 +1,24 @@
+{
+	"tag_name": "v9.9.9",
+	"name": "MG Multilang 9.9.9",
+	"draft": false,
+	"prerelease": false,
+	"created_at": "2026-12-14T12:00:00Z",
+	"published_at": "2026-12-14T12:00:00Z",
+	"zipball_url": "https://api.github.com/repos/MGraphics/mg-multilang/zipball/v9.9.9",
+	"body": "## What's new\n\n* **Language switcher** and hreflang\n* Translated slugs\n\nSee [readme.txt](https://github.com/MGraphics/mg-multilang/blob/main/readme.txt).",
+	"assets": [
+		{
+			"name": "mg-multilang-9.9.9-wporg.zip",
+			"url": "https://api.github.com/repos/MGraphics/mg-multilang/releases/assets/2",
+			"browser_download_url": "https://github.com/MGraphics/mg-multilang/releases/download/v9.9.9/mg-multilang-9.9.9-wporg.zip",
+			"download_count": 1
+		},
+		{
+			"name": "mg-multilang-9.9.9.zip",
+			"url": "https://api.github.com/repos/MGraphics/mg-multilang/releases/assets/1",
+			"browser_download_url": "https://github.com/MGraphics/mg-multilang/releases/download/v9.9.9/mg-multilang-9.9.9.zip",
+			"download_count": 7
+		}
+	]
+}

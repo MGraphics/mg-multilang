@@ -35,11 +35,18 @@ The first site is **hbgo.app**: Polish by default with no prefix, plus `/en/` an
 
 ## Install
 
-1. Copy the plugin folder to `wp-content/plugins/mg-multilang/` (without `vendor/`,
-   `node_modules/`, `.test-env/` and `tests/`), then activate **MG Multilang**.
+1. Download `mg-multilang-<version>.zip` from the
+   [GitHub Releases](https://github.com/MGraphics/mg-multilang/releases), upload it under
+   *Plugins → Add New → Upload Plugin*, then activate **MG Multilang**.
 2. On activation the plugin creates two tables (`{prefix}mlang_groups`, `{prefix}mlang_strings`).
    It also creates the site language as the default language and gives it to existing content.
 3. Open **Languages** in the admin menu.
+
+The GitHub build updates itself from those Releases (bundled
+[plugin-update-checker](https://github.com/YahnisElsts/plugin-update-checker), MIT). Define
+`MG_MULTILANG_DISABLE_UPDATES` in `wp-config.php` to switch update checks off, or
+`MG_MULTILANG_UPDATE_REPOSITORY` to use another repository. The `-wporg.zip` package is the
+same plugin without the update checker.
 
 Deactivating keeps all data. Deleting the plugin removes its tables, options and meta only
 when **Settings → Uninstall** is ticked. Posts and pages themselves are never deleted.
@@ -377,6 +384,14 @@ E2E_OUTPUT_DIR=/some/dir npx playwright test   # keep traces, results and header
 
 composer i18n                  # regenerate the POT, update the PO files, build MO, JSON and PHP
 ```
+
+**Release.** `bin/build.sh` builds `build/mg-multilang-<version>.zip` (GitHub, with the update
+checker) and `build/mg-multilang-<version>-wporg.zip`; it refuses a version mismatch between the
+plugin header, `MG_MULTILANG_VERSION` and the `Stable tag` in `readme.txt`.
+`tests/build/update-check.sh build/mg-multilang-<version>.zip` installs the package in a fresh
+WordPress and runs its update check against a release fixture. The GitHub workflow
+(`.github/workflows/release.yml`) runs the tests, the E2E suite and the build on every push; a tag
+`v<version>` publishes both packages as a GitHub Release.
 
 `bin/setup-test-env.sh --reset` reinstalls the WordPress copies and keeps the downloads. The
 environment folder must be named `.test-env` or `mg-multilang-env`.

@@ -6,6 +6,9 @@ parameters:
 		- mg-multilang.php
 		- uninstall.php
 		- src
+		- includes
+	scanDirectories:
+		- lib/plugin-update-checker/Puc
 	scanFiles:
 		- vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
 	bootstrapFiles:

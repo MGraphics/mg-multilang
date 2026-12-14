@@ -237,6 +237,10 @@ final class Plugin {
 
 		Install::maybe_upgrade();
 
+		if ( class_exists( __NAMESPACE__ . '\\Updater', false ) ) {
+			( new Updater() )->register(); // Only in the GitHub build.
+		}
+
 		foreach ( array_keys( $this->component_classes() ) as $name ) {
 			$component = $this->get( $name );
 			if ( method_exists( $component, 'register' ) ) {

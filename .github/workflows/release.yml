@@ -1,0 +1,105 @@
+# MG Multilang: tests and a test build on every push; a tag v<version> publishes that build as the
+# GitHub Release whose asset mg-multilang-<version>.zip the plugin's update checker installs.
+name: release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3
+          tools: composer:v2
+      - run: composer install --no-interaction --no-progress
+      # WordPress + the SQLite drop-in for the WordPress test suite (no database server).
+      - run: bin/setup-test-env.sh
+      - run: bin/gate-unserialize.sh
+      - run: vendor/bin/phpcs
+      - run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+      - run: vendor/bin/phpunit
+      - run: find . -path ./vendor -prune -o -path ./lib -prune -o -path ./.test-env -prune -o -path ./node_modules -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+  e2e:
+    # Playwright against WordPress on php -S. Informational: it does not block a release.
+    needs: test
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3
+          tools: wp-cli
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bin/setup-test-env.sh
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+        env:
+          E2E_OUTPUT_DIR: e2e-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-results
+          path: e2e-results
+          if-no-files-found: ignore
+
+  build:
+    # The packages are built once here and the release job publishes exactly these files.
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, sqlite3
+          tools: wp-cli
+      - run: bin/build.sh
+      - name: Update check of the built package (release fixture with a Markdown body)
+        run: tests/build/update-check.sh build/mg-multilang-*[0-9].zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: build/*.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: build
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          HEADER="$(sed -n 's/^ \* Version: *//p' mg-multilang.php | head -1 | tr -d '[:space:]')"
+          test "$VERSION" = "$HEADER" || { echo "Tag $GITHUB_REF_NAME does not match the plugin version $HEADER" >&2; exit 1; }
+          test -f "build/mg-multilang-${VERSION}.zip"
+          test -f "build/mg-multilang-${VERSION}-wporg.zip"
+          gh release create "$GITHUB_REF_NAME" \
+            "build/mg-multilang-${VERSION}.zip" "build/mg-multilang-${VERSION}-wporg.zip" \
+            --title "MG Multilang ${VERSION}" \
+            --notes "MG Multilang ${VERSION}. Changelog: readme.txt. Install or update with mg-multilang-${VERSION}.zip; the -wporg package is the WordPress.org build without the update checker."
