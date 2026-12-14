@@ -108,6 +108,24 @@ final class Install {
 	}
 
 	/**
+	 * Gives the default language to every post and term without one, in batches.
+	 *
+	 * @param Plugin $plugin Plugin container.
+	 * @return int Objects updated.
+	 */
+	public static function assign_defaults( $plugin ) {
+		$total = 0;
+		for ( $i = 0; $i < 200; $i++ ) {
+			$done   = (int) $plugin->posts()->assign_default_language( 500 ) + (int) $plugin->terms()->assign_default_language( 500 );
+			$total += $done;
+			if ( 0 === $done ) {
+				break;
+			}
+		}
+		return $total;
+	}
+
+	/**
 	 * Deactivation hook.
 	 *
 	 * @return void
