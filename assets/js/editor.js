@@ -121,23 +121,10 @@
 
 		useEffect(
 			function () {
-				if ( ! postId ) {
-					return;
+				// A new translation is linked by TranslationStarter, which then reloads the page.
+				if ( postId && ! ( config.from && config.fromLang && data.status === 'auto-draft' ) ) {
+					load();
 				}
-				if ( config.from && config.fromLang && data.status === 'auto-draft' ) {
-					call( '/posts/' + postId + '/translation-of', 'POST', { source: config.from, lang: config.fromLang } ).then(
-						function () {
-							// Reload the draft so the copied terms and fields show in the editor.
-							window.location.replace( wp.url.addQueryArgs( 'post.php', { post: postId, action: 'edit' } ) );
-						},
-						function ( err ) {
-							notice( 'error', errorMessage( err ) );
-							load();
-						}
-					);
-					return;
-				}
-				load();
 			},
 			[ postId ]
 		);
@@ -281,9 +268,47 @@
 		);
 	}
 
+	// Opened from "Add translation" (post-new.php?mlang_from=…&mlang_lang=…): link this new
+	// draft to its source with a nonce-checked REST call, then reload it with the copied
+	// terms and fields. Rendered outside the panel so it runs even when the sidebar is closed.
+	function TranslationStarter() {
+		var data = useSelect( function ( select ) {
+			var editor = select( 'core/editor' );
+			return { postId: editor.getCurrentPostId(), status: editor.getEditedPostAttribute( 'status' ) };
+		}, [] );
+		var started = wp.element.useRef( false );
+		useEffect(
+			function () {
+				if ( started.current || ! data.postId || ! config.from || ! config.fromLang || data.status !== 'auto-draft' ) {
+					return;
+				}
+				started.current = true;
+				wp.apiFetch( {
+					path: ns + '/posts/' + data.postId + '/translation-of',
+					method: 'POST',
+					data: { source: config.from, lang: config.fromLang },
+				} ).then(
+					function () {
+						window.location.replace( wp.url.addQueryArgs( 'post.php', { post: data.postId, action: 'edit' } ) );
+					},
+					function ( err ) {
+						notice( 'error', errorMessage( err ) );
+					}
+				);
+			},
+			[ data.postId, data.status ]
+		);
+		return null;
+	}
+
 	wp.plugins.registerPlugin( 'mg-multilang', {
 		render: function () {
-			return el( Panel, { name: 'mg-multilang-panel', title: __( 'Language', 'mg-multilang' ), className: 'mg-multilang-panel' }, el( LanguagePanel ) );
+			return el(
+				wp.element.Fragment,
+				null,
+				el( TranslationStarter ),
+				el( Panel, { name: 'mg-multilang-panel', title: __( 'Language', 'mg-multilang' ), className: 'mg-multilang-panel' }, el( LanguagePanel ) )
+			);
 		},
 		icon: 'translation',
 	} );
